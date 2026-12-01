@@ -22,7 +22,7 @@ wheels/
 *.egg
 
 # Virtual environments
-.venv/
+.venv*
 venv/
 env/
 ENV/
@@ -55,3 +55,6 @@ reports/*.json
 artifacts/*.md
 artifacts/*.json
 !artifacts/.gitkeep
+
+# Local Claude Code settings
+.claude/settings.local.json
