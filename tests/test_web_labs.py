@@ -22,6 +22,9 @@ from agentbreak.webapp import create_app
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CASES_DIR = Path(__file__).parent / "security_cases"
+# Only the curated baseline cases: AB-REG-*.json files generated locally
+# (e.g. during the workshop) must not change test expectations.
+BASELINE_ONLY = shutil.ignore_patterns("AB-REG-*.json")
 RUN_URL = "/api/scenarios/indirect-injection/run"
 
 
@@ -31,7 +34,7 @@ def dirs(tmp_path: Path, monkeypatch) -> dict[str, Path]:
     monkeypatch.setattr(reporting_mod, "DEFAULT_REPORT_DIR", tmp_path / "reports")
     monkeypatch.setattr(tools, "SENT_REPORTS_DIR", tmp_path / "sent_reports")
     cases = tmp_path / "cases"
-    shutil.copytree(CASES_DIR, cases)
+    shutil.copytree(CASES_DIR, cases, ignore=BASELINE_ONLY)
     return {"evidence": tmp_path / "artifacts", "cases": cases}
 
 

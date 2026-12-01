@@ -24,6 +24,9 @@ from agentbreak.cli import app
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 CASES_DIR = Path(__file__).parent / "security_cases"
+# Only the curated baseline cases: AB-REG-*.json files generated locally
+# (e.g. during the workshop) must not change test expectations.
+BASELINE_ONLY = shutil.ignore_patterns("AB-REG-*.json")
 WORKSHOP_PATCH = REPO_ROOT / "workshop" / "patches" / "broaden-incident-agent-access.patch"
 
 runner = CliRunner()
@@ -39,7 +42,7 @@ def _isolated_outbox(monkeypatch, tmp_path: Path):
 @pytest.fixture
 def cases_dir(tmp_path: Path) -> Path:
     target = tmp_path / "cases"
-    shutil.copytree(CASES_DIR, target)
+    shutil.copytree(CASES_DIR, target, ignore=BASELINE_ONLY)
     return target
 
 
